@@ -1,9 +1,52 @@
-# Steam Token Generator / Steam 令牌生成器
+# Steam Token Generator
 
-English
+A small C++ tool that generates a Steam Guard token from a `.mafile`.
 
-A small Python tool to generate Steam tokens from a .mafile. 
+## Project Layout
 
-中文（Chinese）
+- `src/SteamTokenGenerator.cpp`: main source file
+- `build.bat`: local Windows build script
+- `examples/steam_account.example.mafile`: sanitized format example
+- `dist/`: local build output directory, kept out of version control
 
-一个用于从 .mafile 生成 Steam 令牌的小型 Python 工具。
+## Build
+
+This project is built with Visual Studio 2022 C++ Build Tools and `cl.exe`.
+
+```powershell
+.\build.bat
+```
+
+Successful builds create:
+
+```text
+dist\SteamTokenGenerator.exe
+```
+
+## Run
+
+Place your own `.mafile` next to the executable, then run:
+
+```powershell
+.\dist\SteamTokenGenerator.exe
+```
+
+You can also pass an explicit `.mafile` path:
+
+```powershell
+.\dist\SteamTokenGenerator.exe path\to\your\steam_account.mafile
+```
+
+For deterministic verification, you can provide a fixed timestamp:
+
+```powershell
+.\dist\SteamTokenGenerator.exe path\to\your\steam_account.mafile --timestamp 1769772709
+```
+
+## Security
+
+Do not upload real `.mafile` files to GitHub. They contain secrets such as
+`shared_secret` and `identity_secret`.
+
+`examples/steam_account.example.mafile` is only a format reference and is not
+usable as a real account file.
